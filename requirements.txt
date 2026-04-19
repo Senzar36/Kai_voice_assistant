@@ -1,0 +1,29 @@
+# KAI — Required packages
+# Install all with: pip install -r requirements.txt
+#
+# NOTE: Kai uses Ollama for its AI brain — no API key needed!
+# Install Ollama from: https://ollama.com
+# Then pull a model: ollama pull llama3
+
+# Speech-to-text (offline, runs on your machine)
+openai-whisper>=20231117
+
+# Audio input/output
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# Text-to-speech (offline fallback)
+pyttsx3>=2.90
+
+# App control & automation
+pyautogui>=0.9.54
+psutil>=5.9.0
+
+# HTTP requests (for web search & talking to Ollama)
+requests>=2.31.0
+
+# Optional: ElevenLabs (high quality voice — needs API key)
+# elevenlabs>=0.2.26
+
+# Optional: pygame (for playing ElevenLabs audio)
+# pygame>=2.5.0

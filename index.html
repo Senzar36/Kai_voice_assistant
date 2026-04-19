@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kai</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090f;--surface:#0f0f1a;--surface2:#14141f;
+  --border:rgba(120,140,255,0.12);--border2:rgba(120,140,255,0.22);
+  --accent:#7b8cff;--accent2:#a78bfa;--accent3:#38bdf8;
+  --text:#e8eaf0;--text2:#8890aa;--text3:#4a5070;
+  --danger:#f87171;--success:#34d399;
+}
+html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+#app{width:420px;height:100vh;max-height:100vh;margin:0 auto;display:flex;flex-direction:column;border-left:.5px solid var(--border2);border-right:.5px solid var(--border2);position:relative}
+#header{padding:16px 20px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:10;position:relative}
+.hl{display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:50%;border:1px solid rgba(123,140,255,.4);display:flex;align-items:center;justify-content:center}
+.logo::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.wm{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:600;letter-spacing:4px}
+.mp{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--accent);background:rgba(123,140,255,.08);border:.5px solid rgba(123,140,255,.25);padding:2px 8px;border-radius:4px;letter-spacing:1px}
+#sr{display:flex;align-items:center;gap:7px;font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+#dot{width:7px;height:7px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .4s,box-shadow .4s}
+#dot.ready{background:var(--success);box-shadow:0 0 6px var(--success)}
+#dot.listening{background:var(--accent3);box-shadow:0 0 8px var(--accent3);animation:blink 1.4s ease-in-out infinite}
+#dot.thinking{background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink .7s ease-in-out infinite}
+#dot.speaking{background:var(--accent2);box-shadow:0 0 8px var(--accent2);animation:blink .5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.dv{height:.5px;background:linear-gradient(90deg,transparent,var(--border2) 20%,var(--border2) 80%,transparent);margin:0 20px;flex-shrink:0}
+#os{display:flex;flex-direction:column;align-items:center;padding:22px 0 14px;flex-shrink:0;cursor:pointer;user-select:none;z-index:10;position:relative}
+#orb{width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 38% 35%,rgba(123,140,255,.22) 0%,rgba(50,60,130,.15) 45%,rgba(9,9,20,.92) 100%);border:.5px solid rgba(123,140,255,.28);display:flex;align-items:center;justify-content:center;position:relative;transition:border-color .4s,box-shadow .4s;box-shadow:0 0 24px rgba(123,140,255,.12),inset 0 0 28px rgba(0,0,0,.5)}
+#orb::before,#orb::after{content:'';position:absolute;border-radius:50%;border:.5px solid rgba(123,140,255,.1);pointer-events:none}
+#orb::before{inset:-10px}
+#orb::after{inset:-20px;border-color:rgba(123,140,255,.05)}
+#orb:hover{box-shadow:0 0 36px rgba(123,140,255,.22),inset 0 0 28px rgba(0,0,0,.4);border-color:rgba(123,140,255,.5)}
+#ok{font-family:'Rajdhani',sans-serif;font-size:38px;font-weight:600;color:rgba(210,215,255,.9);text-shadow:0 0 20px rgba(123,140,255,.9);transition:all .3s}
+#orb.listening{animation:oL 2s ease-in-out infinite;border-color:rgba(56,189,248,.5);box-shadow:0 0 32px rgba(56,189,248,.18),inset 0 0 28px rgba(0,0,0,.4)}
+#orb.thinking{animation:oT 1.2s linear infinite;border-color:rgba(123,140,255,.6);box-shadow:0 0 40px rgba(123,140,255,.28),inset 0 0 28px rgba(0,0,0,.4)}
+#orb.speaking{animation:oS .45s ease-in-out infinite alternate;border-color:rgba(167,139,250,.6);box-shadow:0 0 36px rgba(167,139,250,.22),inset 0 0 28px rgba(0,0,0,.4)}
+@keyframes oL{0%,100%{box-shadow:0 0 32px rgba(56,189,248,.18),inset 0 0 28px rgba(0,0,0,.4)}50%{box-shadow:0 0 52px rgba(56,189,248,.32),inset 0 0 28px rgba(0,0,0,.3)}}
+@keyframes oT{0%{border-color:rgba(123,140,255,.6)}50%{border-color:rgba(167,139,250,.6)}100%{border-color:rgba(123,140,255,.6)}}
+@keyframes oS{from{transform:scale(1)}to{transform:scale(1.03)}}
+#wave{display:flex;align-items:flex-end;gap:3px;height:20px;margin-top:12px;opacity:0;transition:opacity .4s}
+#wave.on{opacity:1}
+.wb{width:3px;border-radius:2px;background:var(--accent);height:4px;animation:wa .9s ease-in-out infinite}
+.wb.sp{background:var(--accent2)}
+.wb:nth-child(1){animation-delay:0s}.wb:nth-child(2){animation-delay:.1s}.wb:nth-child(3){animation-delay:.2s}
+.wb:nth-child(4){animation-delay:.05s}.wb:nth-child(5){animation-delay:.15s}.wb:nth-child(6){animation-delay:.25s}
+.wb:nth-child(7){animation-delay:.08s}.wb:nth-child(8){animation-delay:.18s}.wb:nth-child(9){animation-delay:.28s}
+.wb:nth-child(10){animation-delay:.03s}.wb:nth-child(11){animation-delay:.13s}.wb:nth-child(12){animation-delay:.22s}
+@keyframes wa{0%,100%{height:4px;opacity:.4}50%{height:18px;opacity:1}}
+#oh{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:2.5px;color:var(--text3);text-transform:uppercase;margin-top:7px;transition:color .3s}
+#chat{flex:1;overflow-y:auto;padding:12px 18px;display:flex;flex-direction:column;gap:10px;z-index:10;position:relative;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+#chat::-webkit-scrollbar{width:4px}
+#chat::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.msg{max-width:88%;padding:10px 14px;border-radius:10px;font-size:13.5px;line-height:1.65;animation:mi .22s ease-out both;word-break:break-word}
+@keyframes mi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{align-self:flex-end;background:rgba(123,140,255,.11);border:.5px solid rgba(123,140,255,.24);font-weight:300;border-bottom-right-radius:3px}
+.msg.kai{align-self:flex-start;background:rgba(15,15,28,.9);border:.5px solid var(--border);font-weight:300;border-bottom-left-radius:3px}
+.msg.kai::before{content:'KAI';display:block;font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:2px;color:var(--accent);margin-bottom:5px}
+.msg.sys{align-self:center;background:transparent;border:none;color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:11px;text-align:center;max-width:100%;padding:3px 0}
+.msg.thk{align-self:flex-start;background:rgba(15,15,28,.9);border:.5px solid var(--border);border-bottom-left-radius:3px;padding:12px 16px}
+.dots{display:flex;gap:5px;align-items:center;height:14px}
+.dots span{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:db 1s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes db{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.msg.perm{align-self:stretch;max-width:100%;background:rgba(248,113,113,.05);border:.5px solid rgba(248,113,113,.28)}
+.pt{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:2px;color:var(--danger);text-transform:uppercase;margin-bottom:5px}
+.pp{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);margin-bottom:10px;word-break:break-all}
+.pbs{display:flex;gap:8px}
+.pb{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:5px;border:.5px solid;cursor:pointer;transition:opacity .2s}
+.pb:hover{opacity:.75}
+.pb.y{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.4);color:var(--success)}
+.pb.n{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.3);color:var(--danger)}
+#ia{padding:10px 18px 18px;flex-shrink:0;z-index:10;position:relative}
+#ib{display:flex;align-items:center;gap:8px;background:var(--surface);border:.5px solid var(--border2);border-radius:12px;padding:8px 10px 8px 14px;transition:border-color .2s,box-shadow .2s}
+#ib:focus-within{border-color:rgba(123,140,255,.4);box-shadow:0 0 0 3px rgba(123,140,255,.06)}
+#txt{flex:1;background:transparent;border:none;outline:none;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:300;color:var(--text);caret-color:var(--accent);resize:none;min-height:20px;max-height:80px;overflow-y:auto;line-height:1.5}
+#txt::placeholder{color:var(--text3)}
+.ib{width:32px;height:32px;border-radius:8px;border:.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.ib:hover{background:var(--surface2);color:var(--text);border-color:var(--accent)}
+.ib:active{transform:scale(.92)}
+.ib svg{width:15px;height:15px}
+.ib.mic{color:var(--accent);border-color:rgba(123,140,255,.3)}
+.ib.mic.on{background:rgba(56,189,248,.1);color:var(--accent3);border-color:rgba(56,189,248,.4);animation:mr 1.5s ease-in-out infinite}
+@keyframes mr{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.3)}50%{box-shadow:0 0 0 4px rgba(56,189,248,0)}}
+#ft{display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding:0 3px}
+.fh{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3)}
+.cb{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);background:none;border:none;cursor:pointer;padding:3px 6px;border-radius:4px;transition:color .2s}
+.cb:hover{color:var(--text2)}
+#sp{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s}
+#sp.gone{opacity:0;pointer-events:none}
+.sr{width:72px;height:72px;border-radius:50%;border:1px solid rgba(123,140,255,.25);position:relative;animation:spin 2.5s linear infinite}
+.sr::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st{font-family:'Rajdhani',sans-serif;font-size:14px;letter-spacing:4px;color:var(--text2);text-transform:uppercase}
+#ss{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3)}
+</style>
+</head>
+<body>
+<div id="sp">
+  <div class="sr"></div>
+  <div class="st">Initializing Kai</div>
+  <div id="ss">Connecting to backend...</div>
+</div>
+<div id="app">
+  <div id="header">
+    <div class="hl">
+      <div class="logo"></div>
+      <div class="wm">KAI</div>
+      <div class="mp" id="mp">ollama</div>
+    </div>
+    <div id="sr2" style="display:flex;align-items:center;gap:7px;font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)">
+      <div id="dot" class="offline"></div>
+      <span id="st">Connecting</span>
+    </div>
+  </div>
+  <div class="dv"></div>
+  <div id="os" onclick="toggleVoice()">
+    <div id="orb"><div id="ok">K</div></div>
+    <div id="wave">
+      <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+      <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+      <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+      <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+    </div>
+    <div id="oh">Tap to speak</div>
+  </div>
+  <div class="dv"></div>
+  <div id="chat"><div class="msg sys">Session started</div></div>
+  <div id="ia">
+    <div id="ib">
+      <textarea id="txt" placeholder="Type a message..." rows="1" onkeydown="onKey(event)" oninput="rsz(this)"></textarea>
+      <button class="ib" onclick="sendTxt()" title="Send">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8L2 2l2 6-2 6 12-6z"/></svg>
+      </button>
+      <button class="ib mic" id="mb" onclick="toggleVoice()" title="Toggle voice">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="1" width="6" height="9" rx="3"/><path d="M2 8c0 3.3 2.7 6 6 6s6-2.7 6-6"/><line x1="8" y1="14" x2="8" y2="16"/></svg>
+      </button>
+    </div>
+    <div id="ft">
+      <span class="fh">Enter to send &nbsp;·&nbsp; Shift+Enter newline</span>
+      <button class="cb" onclick="clrHist()">Clear</button>
+    </div>
+  </div>
+</div>
+<script>
+let ws,voiceOn=false,thkEl=null,retryMs=1000;
+function conn(){
+  ws=new WebSocket('ws://localhost:8765');
+  ws.onopen=()=>{retryMs=1000;setSub('Connected — loading Kai...')};
+  ws.onmessage=e=>handle(JSON.parse(e.data));
+  ws.onclose=()=>{setSt('offline','Reconnecting...');setTimeout(conn,retryMs);retryMs=Math.min(retryMs*1.5,8000)};
+  ws.onerror=()=>{};
+}
+function tx(o){if(ws?.readyState===1)ws.send(JSON.stringify(o))}
+function handle(m){
+  if(m.type==='init'){
+    hideSp();
+    document.getElementById('mp').textContent=m.model||'ollama';
+    addSys('Kai online · '+m.model);
+    addKai('Hello'+(m.name&&m.name!=='Boss'?', '+m.name:', Boss')+". I'm Kai, your personal AI assistant. Tap the orb or type below to begin.");
+    setSt(m.status||'ready',cap(m.status||'Ready'));
+  }else if(m.type==='status'){setSt(m.value,cap(m.value))
+  }else if(m.type==='message'){rmThk();if(m.role==='user')addUser(m.text);else if(m.role==='assistant')addKai(m.text);else addSys(m.text)
+  }else if(m.type==='permission_request'){addPerm(m.path,m.action)
+  }else if(m.type==='history_cleared'){document.getElementById('chat').innerHTML='';addSys('Conversation cleared')}
+}
+function setSt(s,l){
+  document.getElementById('dot').className=s;
+  document.getElementById('st').textContent=l||cap(s);
+  const orb=document.getElementById('orb'),wave=document.getElementById('wave'),oh=document.getElementById('oh'),mb=document.getElementById('mb');
+  orb.className='';wave.className='';document.querySelectorAll('.wb').forEach(b=>b.className='wb');
+  if(s==='listening'){orb.classList.add('listening');wave.classList.add('on');oh.textContent='Listening...';mb.classList.add('on')}
+  else if(s==='thinking'){orb.classList.add('thinking');wave.classList.add('on');oh.textContent='Thinking...';mb.classList.remove('on');addThk()}
+  else if(s==='speaking'){orb.classList.add('speaking');wave.classList.add('on');document.querySelectorAll('.wb').forEach(b=>b.classList.add('sp'));oh.textContent='Speaking...';mb.classList.remove('on')}
+  else{oh.textContent='Tap to speak';mb.classList.remove('on')}
+}
+function toggleVoice(){voiceOn=!voiceOn;tx({type:voiceOn?'start_voice':'stop_voice'});if(!voiceOn)setSt('ready','Ready')}
+function sendTxt(){const el=document.getElementById('txt'),t=el.value.trim();if(!t)return;el.value='';rsz(el);tx({type:'text_message',text:t})}
+function onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTxt()}}
+function rsz(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px'}
+const chat=()=>document.getElementById('chat');
+const scr=()=>requestAnimationFrame(()=>{const c=chat();c.scrollTop=c.scrollHeight});
+function mk(cls,t){const el=document.createElement('div');el.className=cls;el.textContent=t;chat().appendChild(el);scr()}
+function addUser(t){rmThk();mk('msg user',t)}
+function addKai(t){rmThk();mk('msg kai',t)}
+function addSys(t){mk('msg sys',t)}
+function addThk(){rmThk();const el=document.createElement('div');el.className='msg thk';el.id='thk';el.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';chat().appendChild(el);scr();thkEl=el}
+function rmThk(){if(thkEl){thkEl.remove();thkEl=null}}
+function addPerm(path,action){const el=document.createElement('div');el.className='msg perm';el.innerHTML=`<div class="pt">Permission Required</div><div style="font-size:13px;color:var(--text2);margin-bottom:4px">Kai wants to ${action}:</div><div class="pp">${path}</div><div class="pbs"><button class="pb y" onclick="perm(true,this)">Allow</button><button class="pb n" onclick="perm(false,this)">Deny</button></div>`;chat().appendChild(el);scr()}
+function perm(g,btn){tx({type:'permission_response',granted:g});btn.closest('.pbs').innerHTML=`<span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:${g?'var(--success)':'var(--danger)'}">${g?'Access granted':'Access denied'}</span>`}
+function clrHist(){tx({type:'clear_history'})}
+function hideSp(){const s=document.getElementById('sp');s.classList.add('gone');setTimeout(()=>s.style.display='none',500)}
+function setSub(t){document.getElementById('ss').textContent=t}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+conn();
+</script>
+</body>
+</html>
